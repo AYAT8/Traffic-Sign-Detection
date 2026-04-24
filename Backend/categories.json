@@ -1,0 +1,408 @@
+{
+  "0": {
+    "nom": "Limite de vitesse 5 km/h",
+    "signification": "Zone à circulation très lente, souvent dans les parkings ou résidences",
+    "action": "Réduisez immédiatement votre vitesse à 5 km/h",
+    "couleur": "#ef4444",
+    "type": "danger"
+  },
+  "1": {
+    "nom": "Limite de vitesse 15 km/h",
+    "signification": "Zone scolaire ou résidentielle à vitesse réduite",
+    "action": "Maintenez une vitesse maximale de 15 km/h",
+    "couleur": "#ef4444",
+    "type": "danger"
+  },
+  "2": {
+    "nom": "Limite de vitesse 30 km/h",
+    "signification": "Zone urbaine à vitesse limitée",
+    "action": "Ne dépassez pas 30 km/h",
+    "couleur": "#f97316",
+    "type": "warning"
+  },
+  "3": {
+    "nom": "Limite de vitesse 40 km/h",
+    "signification": "Route urbaine secondaire",
+    "action": "Maintenez votre vitesse sous 40 km/h",
+    "couleur": "#f97316",
+    "type": "warning"
+  },
+  "4": {
+    "nom": "Limite de vitesse 50 km/h",
+    "signification": "Vitesse maximale en agglomération",
+    "action": "Ne dépassez pas 50 km/h",
+    "couleur": "#f97316",
+    "type": "warning"
+  },
+  "5": {
+    "nom": "Limite de vitesse 60 km/h",
+    "signification": "Route principale urbaine",
+    "action": "Adaptez votre vitesse à 60 km/h maximum",
+    "couleur": "#f97316",
+    "type": "warning"
+  },
+  "6": {
+    "nom": "Limite de vitesse 70 km/h",
+    "signification": "Route de liaison interurbaine",
+    "action": "Ne dépassez pas 70 km/h",
+    "couleur": "#eab308",
+    "type": "warning"
+  },
+  "7": {
+    "nom": "Limite de vitesse 80 km/h",
+    "signification": "Route nationale hors agglomération",
+    "action": "Vitesse limitée à 80 km/h",
+    "couleur": "#eab308",
+    "type": "warning"
+  },
+  "8": {
+    "nom": "Limite de vitesse 100 km/h",
+    "signification": "Voie rapide ou route express",
+    "action": "Ne dépassez pas 100 km/h",
+    "couleur": "#eab308",
+    "type": "info"
+  },
+  "9": {
+    "nom": "Limite de vitesse 120 km/h",
+    "signification": "Autoroute ou voie express",
+    "action": "Vitesse maximale autorisée : 120 km/h",
+    "couleur": "#3b82f6",
+    "type": "info"
+  },
+  "10": {
+    "nom": "Interdiction de dépasser",
+    "signification": "Il est interdit de doubler les véhicules",
+    "action": "Restez dans votre file, ne dépassez pas",
+    "couleur": "#ef4444",
+    "type": "danger"
+  },
+  "11": {
+    "nom": "Interdiction aux camions de dépasser",
+    "signification": "Les poids lourds ne peuvent pas dépasser",
+    "action": "Si vous êtes en camion, ne dépassez pas",
+    "couleur": "#ef4444",
+    "type": "danger"
+  },
+  "12": {
+    "nom": "Cédez le passage",
+    "signification": "Priorité aux véhicules venant de la voie principale",
+    "action": "Ralentissez et laissez passer les autres véhicules",
+    "couleur": "#f97316",
+    "type": "warning"
+  },
+  "13": {
+    "nom": "Stop",
+    "signification": "Arrêt obligatoire avant de continuer",
+    "action": "Arrêtez-vous complètement avant de repartir",
+    "couleur": "#ef4444",
+    "type": "danger"
+  },
+  "14": {
+    "nom": "Interdiction aux véhicules",
+    "signification": "Accès interdit à tous les véhicules",
+    "action": "Faites demi-tour, accès interdit",
+    "couleur": "#ef4444",
+    "type": "danger"
+  },
+  "15": {
+    "nom": "Sens interdit",
+    "signification": "Circulation interdite dans ce sens",
+    "action": "Ne vous engagez pas dans cette direction",
+    "couleur": "#ef4444",
+    "type": "danger"
+  },
+  "16": {
+    "nom": "Interdiction aux camions",
+    "signification": "Les poids lourds sont interdits sur cette voie",
+    "action": "Les camions doivent emprunter un autre itinéraire",
+    "couleur": "#ef4444",
+    "type": "danger"
+  },
+  "17": {
+    "nom": "Klaxon interdit",
+    "signification": "Zone de silence, l'usage du klaxon est prohibé",
+    "action": "N'utilisez pas votre klaxon",
+    "couleur": "#6366f1",
+    "type": "info"
+  },
+  "18": {
+    "nom": "Virage à droite dangereux",
+    "signification": "Virage serré à droite à venir",
+    "action": "Réduisez votre vitesse et restez vigilant",
+    "couleur": "#f97316",
+    "type": "warning"
+  },
+  "19": {
+    "nom": "Virage à gauche dangereux",
+    "signification": "Virage serré à gauche à venir",
+    "action": "Réduisez votre vitesse, virage dangereux",
+    "couleur": "#f97316",
+    "type": "warning"
+  },
+  "20": {
+    "nom": "Double virage",
+    "signification": "Succession de virages dangereux",
+    "action": "Ralentissez fortement, double virage devant",
+    "couleur": "#ef4444",
+    "type": "danger"
+  },
+  "21": {
+    "nom": "Route étroite",
+    "signification": "La chaussée se rétrécit",
+    "action": "Soyez prêt à céder le passage",
+    "couleur": "#f97316",
+    "type": "warning"
+  },
+  "22": {
+    "nom": "Dos d'âne",
+    "signification": "Ralentisseur ou bosse sur la route",
+    "action": "Ralentissez pour éviter d'endommager votre véhicule",
+    "couleur": "#f97316",
+    "type": "warning"
+  },
+  "23": {
+    "nom": "Route glissante",
+    "signification": "Chaussée dangereuse, risque de dérapage",
+    "action": "Réduisez votre vitesse et évitez les freinages brusques",
+    "couleur": "#ef4444",
+    "type": "danger"
+  },
+  "24": {
+    "nom": "Chaussée rétrécie à droite",
+    "signification": "La voie de droite disparaît progressivement",
+    "action": "Déplacez-vous vers la gauche en douceur",
+    "couleur": "#f97316",
+    "type": "warning"
+  },
+  "25": {
+    "nom": "Travaux",
+    "signification": "Zone de chantier sur la route",
+    "action": "Ralentissez et respectez les consignes des agents",
+    "couleur": "#f97316",
+    "type": "warning"
+  },
+  "26": {
+    "nom": "Feux de circulation",
+    "signification": "Signaux lumineux en approche",
+    "action": "Préparez-vous à respecter les feux",
+    "couleur": "#eab308",
+    "type": "warning"
+  },
+  "27": {
+    "nom": "Passage piétons",
+    "signification": "Traversée piétonne à proximité",
+    "action": "Cédez le passage aux piétons",
+    "couleur": "#3b82f6",
+    "type": "info"
+  },
+  "28": {
+    "nom": "Enfants — Zone scolaire",
+    "signification": "Présence probable d'enfants sur la route",
+    "action": "Ralentissez et soyez très attentif",
+    "couleur": "#ef4444",
+    "type": "danger"
+  },
+  "29": {
+    "nom": "Passage à niveau",
+    "signification": "Croisement avec une voie ferrée",
+    "action": "Ralentissez et vérifiez avant de traverser",
+    "couleur": "#ef4444",
+    "type": "danger"
+  },
+  "30": {
+    "nom": "Animaux sauvages",
+    "signification": "Zone de passage d'animaux",
+    "action": "Soyez vigilant, des animaux peuvent traverser",
+    "couleur": "#f97316",
+    "type": "warning"
+  },
+  "31": {
+    "nom": "Fin de limitation de vitesse",
+    "signification": "La restriction de vitesse précédente est levée",
+    "action": "Vous pouvez reprendre une vitesse normale",
+    "couleur": "#22c55e",
+    "type": "success"
+  },
+  "32": {
+    "nom": "Fin d'interdiction de dépasser",
+    "signification": "Vous pouvez de nouveau dépasser",
+    "action": "Le dépassement est à nouveau autorisé",
+    "couleur": "#22c55e",
+    "type": "success"
+  },
+  "33": {
+    "nom": "Tourner à droite",
+    "signification": "Direction obligatoire : droite",
+    "action": "Prenez la prochaine voie à droite",
+    "couleur": "#3b82f6",
+    "type": "info"
+  },
+  "34": {
+    "nom": "Tourner à gauche",
+    "signification": "Direction obligatoire : gauche",
+    "action": "Prenez la prochaine voie à gauche",
+    "couleur": "#3b82f6",
+    "type": "info"
+  },
+  "35": {
+    "nom": "Tout droit obligatoire",
+    "signification": "Vous devez continuer tout droit",
+    "action": "Continuez sans dévier",
+    "couleur": "#3b82f6",
+    "type": "info"
+  },
+  "36": {
+    "nom": "Tout droit ou droite",
+    "signification": "Vous pouvez aller tout droit ou tourner à droite",
+    "action": "Choisissez votre direction",
+    "couleur": "#3b82f6",
+    "type": "info"
+  },
+  "37": {
+    "nom": "Tout droit ou gauche",
+    "signification": "Vous pouvez aller tout droit ou tourner à gauche",
+    "action": "Choisissez votre direction",
+    "couleur": "#3b82f6",
+    "type": "info"
+  },
+  "38": {
+    "nom": "Serrez à droite",
+    "signification": "Restez sur la droite de la chaussée",
+    "action": "Déplacez-vous sur la voie de droite",
+    "couleur": "#3b82f6",
+    "type": "info"
+  },
+  "39": {
+    "nom": "Serrez à gauche",
+    "signification": "Restez sur la gauche de la chaussée",
+    "action": "Déplacez-vous sur la voie de gauche",
+    "couleur": "#3b82f6",
+    "type": "info"
+  },
+  "40": {
+    "nom": "Rond-point",
+    "signification": "Intersection en rond-point à venir",
+    "action": "Cédez le passage aux véhicules déjà dans le rond-point",
+    "couleur": "#3b82f6",
+    "type": "info"
+  },
+  "41": {
+    "nom": "Fin de toutes les restrictions",
+    "signification": "Toutes les restrictions précédentes sont levées",
+    "action": "Reprenez une conduite normale",
+    "couleur": "#22c55e",
+    "type": "success"
+  },
+  "42": {
+    "nom": "Route prioritaire",
+    "signification": "Vous êtes sur la route prioritaire",
+    "action": "Vous avez la priorité, restez vigilant",
+    "couleur": "#eab308",
+    "type": "info"
+  },
+  "43": {
+    "nom": "Fin de route prioritaire",
+    "signification": "Vous perdez la priorité",
+    "action": "Cédez le passage aux autres usagers",
+    "couleur": "#f97316",
+    "type": "warning"
+  },
+  "44": {
+    "nom": "Priorité à la circulation venant en face",
+    "signification": "Les véhicules en sens inverse ont la priorité",
+    "action": "Attendez que la voie soit libre",
+    "couleur": "#ef4444",
+    "type": "danger"
+  },
+  "45": {
+    "nom": "Danger non spécifié",
+    "signification": "Danger non précisé sur la route",
+    "action": "Soyez prudent et réduisez votre vitesse",
+    "couleur": "#f97316",
+    "type": "warning"
+  },
+  "46": {
+    "nom": "Descente dangereuse",
+    "signification": "Pente forte descendante à venir",
+    "action": "Réduisez votre vitesse et évitez le point mort",
+    "couleur": "#ef4444",
+    "type": "danger"
+  },
+  "47": {
+    "nom": "Montée raide",
+    "signification": "Forte montée à venir",
+    "action": "Passez une vitesse inférieure pour maintenir la traction",
+    "couleur": "#f97316",
+    "type": "warning"
+  },
+  "48": {
+    "nom": "Voie réservée aux bus",
+    "signification": "Cette voie est exclusivement réservée aux bus",
+    "action": "Quittez cette voie si vous n'êtes pas un bus",
+    "couleur": "#3b82f6",
+    "type": "info"
+  },
+  "49": {
+    "nom": "Piste cyclable obligatoire",
+    "signification": "Les cyclistes doivent emprunter cette piste",
+    "action": "Vélos : empruntez cette piste",
+    "couleur": "#22c55e",
+    "type": "success"
+  },
+  "50": {
+    "nom": "Stationnement interdit",
+    "signification": "Il est interdit de se garer ici",
+    "action": "Ne vous arrêtez pas, cherchez un autre emplacement",
+    "couleur": "#ef4444",
+    "type": "danger"
+  },
+  "51": {
+    "nom": "Arrêt interdit",
+    "signification": "Toute immobilisation est interdite",
+    "action": "Ne vous arrêtez pas, même brièvement",
+    "couleur": "#ef4444",
+    "type": "danger"
+  },
+  "52": {
+    "nom": "Zone de stationnement",
+    "signification": "Stationnement autorisé dans cette zone",
+    "action": "Vous pouvez vous garer ici",
+    "couleur": "#22c55e",
+    "type": "success"
+  },
+  "53": {
+    "nom": "Vitesse conseillée 60 km/h",
+    "signification": "Vitesse recommandée pour la sécurité",
+    "action": "Adoptez une vitesse de 60 km/h pour plus de sécurité",
+    "couleur": "#22c55e",
+    "type": "info"
+  },
+  "54": {
+    "nom": "Brouillard possible",
+    "signification": "Zone sujette au brouillard",
+    "action": "Activez vos feux antibrouillard et ralentissez",
+    "couleur": "#6366f1",
+    "type": "warning"
+  },
+  "55": {
+    "nom": "Vent latéral fort",
+    "signification": "Rafales de vent pouvant déstabiliser le véhicule",
+    "action": "Tenez fermement le volant et réduisez la vitesse",
+    "couleur": "#f97316",
+    "type": "warning"
+  },
+  "56": {
+    "nom": "Chaussée inondée",
+    "signification": "Risque d'inondation ou de flaque profonde",
+    "action": "Ralentissez et évaluez la profondeur avant de traverser",
+    "couleur": "#ef4444",
+    "type": "danger"
+  },
+  "57": {
+    "nom": "Fin de zone",
+    "signification": "Vous quittez la zone réglementée",
+    "action": "Les règles précédentes ne s'appliquent plus",
+    "couleur": "#22c55e",
+    "type": "success"
+  }
+}

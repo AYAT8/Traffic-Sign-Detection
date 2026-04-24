@@ -1,0 +1,13 @@
+{
+  "name": "TrafficLens",
+  "short_name": "TrafficLens",
+  "description": "Système de reconnaissance de panneaux routiers",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0e1a",
+  "theme_color": "#00d4ff",
+  "icons": [
+    { "src": "https://via.placeholder.com/192x192/0a0e1a/00d4ff?text=TL", "sizes": "192x192", "type": "image/png" },
+    { "src": "https://via.placeholder.com/512x512/0a0e1a/00d4ff?text=TL", "sizes": "512x512", "type": "image/png" }
+  ]
+}

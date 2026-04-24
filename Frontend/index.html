@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrafficLens — Reconnaissance de Panneaux</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0a0e1a" />
+</head>
+<body>
+
+<!-- ─── HEADER ─── -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">🚦</div>
+    <div class="logo-text">
+      <h1>TRAFFICLENS</h1>
+      <p>Road Sign Detection System</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <div class="status-badge idle" id="statusBadge">
+      <span class="dot"></span>
+      <span id="statusText">Inactif</span>
+    </div>
+    <button class="btn btn-ghost" onclick="openHistoryModal()">
+      📋 Historique <span id="historyBadgeCount" style="background:rgba(0,212,255,0.2);color:var(--accent-cyan);padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">0</span>
+    </button>
+    <button class="btn btn-primary" id="startBtn" onclick="startCamera()">▶ Démarrer</button>
+    <button class="btn btn-danger" id="stopBtn" onclick="stopCamera()" style="display:none">⏹ Arrêter</button>
+  </div>
+</header>
+
+<!-- ─── MAIN ─── -->
+<div class="main-container">
+
+  <!-- LEFT PANEL -->
+  <div class="left-panel">
+    <div class="camera-section">
+      <div class="camera-header">
+        <span class="section-title">📷 Flux Caméra</span>
+        <div class="camera-controls">
+          <span id="fpsLabel" style="font-size:11px;color:var(--text-dim);">-- FPS</span>
+        </div>
+      </div>
+
+      <div class="camera-wrapper" id="cameraWrapper">
+        <div class="corner-tl"></div>
+        <div class="corner-tr"></div>
+        <div class="corner-bl"></div>
+        <div class="corner-br"></div>
+        <div class="scan-line"></div>
+
+        <div class="camera-placeholder" id="cameraPlaceholder">
+          <div class="big-icon">📷</div>
+          <h3>CAMÉRA NON ACTIVE</h3>
+          <p>Cliquez sur "Démarrer" pour activer la détection</p>
+          <button class="btn btn-primary" onclick="startCamera()">▶ Activer la caméra</button>
+        </div>
+
+        <video id="videoFeed" autoplay muted playsinline style="display:none"></video>
+        <canvas id="canvasOverlay"></canvas>
+
+        <div class="camera-overlay-info">
+          <div class="overlay-pill">🧠 CNN MobileNetV2</div>
+          <div class="overlay-pill" id="resolutionPill">-- × --</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAPTURE STRIP -->
+    <div class="capture-strip">
+      <div class="capture-strip-label">Captures</div>
+      <div class="captures-scroll" id="capturesScroll">
+        <!-- thumbnails appear here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+
+    <!-- DETECTION RESULT -->
+    <div class="detection-zone">
+      <div class="detection-card" id="detectionCard">
+        <div class="detection-banner" id="detectionBanner"></div>
+        <div class="detection-inner">
+
+          <div class="no-detection" id="noDetection">
+            <div class="no-det-icon">🔍</div>
+            <p>En attente de détection...</p>
+          </div>
+
+          <div class="detection-result" id="detectionResult">
+            <div class="result-top">
+              <div class="result-icon-wrap" id="resultIconWrap">
+                <span id="resultIcon">❓</span>
+              </div>
+              <div class="result-info">
+                <div class="result-name" id="resultName">—</div>
+                <div class="result-type-badge" id="resultTypeBadge">—</div>
+              </div>
+            </div>
+
+            <div class="confidence-bar-wrap">
+              <div class="conf-label">
+                <span>Confiance</span>
+                <span id="confValue">0%</span>
+              </div>
+              <div class="conf-bar"><div class="conf-bar-fill" id="confBarFill"></div></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="result-signif" id="resultSignif">—</div>
+
+            <div class="action-box">
+              <div class="action-label">⚡ Action recommandée</div>
+              <div class="action-text" id="resultAction">—</div>
+            </div>
+
+            <div class="captured-img-wrap" id="capturedImgWrap" style="display:none">
+              <img id="capturedImg" src="" alt="capture" />
+              <span class="img-timestamp" id="capturedTimestamp">—</span>
+            </div>
+
+            <div class="top3-section" id="top3Section">
+              <div class="top3-title">Top 3 prédictions</div>
+              <div id="top3List"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="controls-section">
+      <div class="toggle-control on" id="toggleSound" onclick="toggleSound()">
+        <span>🔊</span>
+        <span>Son</span>
+        <div class="toggle-switch"></div>
+      </div>
+      <div class="toggle-control" id="toggleContinuous" onclick="toggleContinuous()">
+        <span>🔄</span>
+        <span>Continu</span>
+        <div class="toggle-switch"></div>
+      </div>
+      <div class="toggle-control on" id="toggleAutoCapture" onclick="toggleAutoCapture()">
+        <span>📸</span>
+        <span>Capture Auto</span>
+        <div class="toggle-switch"></div>
+      </div>
+      <div class="toggle-control" id="toggleLowConf" onclick="toggleLowConf()">
+        <span>⚠️</span>
+        <span>Faible confiance</span>
+        <div class="toggle-switch"></div>
+      </div>
+    </div>
+
+    <!-- EVAL METRICS -->
+    <div class="eval-section">
+      <span class="section-title">📊 Métriques du Modèle</span>
+      <div class="eval-grid">
+        <div class="eval-metric">
+          <div class="metric-val" id="metricAcc">—</div>
+          <div class="metric-label">Accuracy</div>
+        </div>
+        <div class="eval-metric">
+          <div class="metric-val" id="metricF1">—</div>
+          <div class="metric-label">F1-Score</div>
+        </div>
+        <div class="eval-metric">
+          <div class="metric-val" id="metricClasses">58</div>
+          <div class="metric-label">Classes</div>
+        </div>
+        <div class="eval-metric">
+          <div class="metric-val" id="metricParams">—</div>
+          <div class="metric-label">Paramètres</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HISTORY (compact in sidebar) -->
+    <div class="history-panel">
+      <div class="history-title-row">
+        <span class="section-title">🕘 Récent</span>
+        <span class="history-count" id="historyCount">0 détections</span>
+      </div>
+      <div class="history-empty" id="historyEmpty">
+        <span style="font-size:24px">📭</span>
+        <span>Aucune détection pour l'instant</span>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ─── HISTORY MODAL ─── -->
+<div class="modal-overlay" id="historyModal" onclick="closeHistoryModal(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">📋 HISTORIQUE COMPLET</span>
+      <button class="modal-close" onclick="closeHistoryModalDirect()">✕</button>
+    </div>
+    <div class="modal-history-list" id="modalHistoryList">
+      <div class="history-empty">
+        <span style="font-size:24px">📭</span>
+        <span>Aucune détection enregistrée</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── TOAST ─── -->
+<div class="toast" id="toast">
+  <span id="toastIcon">ℹ️</span>
+  <span id="toastMsg">—</span>
+</div>
+
+<canvas id="captureCanvas" style="display:none"></canvas>
+
+<script src="app.js"></script>
+</body>
+</html>

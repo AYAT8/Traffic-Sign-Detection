@@ -1,0 +1,21 @@
+# Dataset
+dataset/
+data/
+*.csv
+*.png
+
+# Models
+model.h5
+*.pkl
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment
+.env
+
+Backend/data/
+*.png
+*.jpg
+model.h5
